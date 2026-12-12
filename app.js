@@ -37,11 +37,10 @@ function crypto(password) {
 
 // Функция проверки расшифровки
 function check(cryptedPassword, originalPassword) {
-  const charsArray = [...cryptedPassword];
-
   if (typeof cryptedPassword !== "string" || cryptedPassword.length <= 2) {
     return false;
   }
+  const charsArray = [...cryptedPassword];
 
   // Выполняем шаги в ОБРАТНОМ порядке:
 
@@ -68,7 +67,7 @@ function check(cryptedPassword, originalPassword) {
 const password1 = "1q2w3e4r";
 const password2 = "password";
 const password3 = "";
-const password4 = "22";
+const password4 = 22;
 
 let crypted1 = crypto(password1);
 console.log(crypted1);
@@ -85,3 +84,4 @@ console.log(crypted4);
 console.log(check(crypted1, password1));
 console.log(check(crypted2, password2));
 console.log(check(crypted1, password2));
+console.log(check(crypted4, password4));
