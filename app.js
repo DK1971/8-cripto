@@ -9,3 +9,16 @@ crypto(‘password’) -> ssapdorw
 check(‘ssapdorw’, ‘password’) -> true
 check(‘ssapdorw’, ‘wrong’) -> false
 */
+
+const password = "1q2w3e4r";
+
+function crypto(password) {
+  if (password.length <= 2) {
+    return console.log("Пароль слишком короткий");
+  }
+  // 1. Превращаем строку в массив символов
+  const charsAray = [...password];
+  console.log(charsAray);
+}
+
+crypto(password);
