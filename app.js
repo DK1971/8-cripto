@@ -16,7 +16,7 @@ function crypto(password) {
   if (password.length <= 2) {
     return console.log("Пароль слишком короткий");
   }
-  // 1. Превращаем строку в массив символов
+  // 1. Превращаем password из строки в массив символов
   const charsAray = [...password];
   console.log(charsAray);
 }
