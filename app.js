@@ -9,16 +9,46 @@ crypto(‘password’) -> ssapdorw
 check(‘ssapdorw’, ‘password’) -> true
 check(‘ssapdorw’, ‘wrong’) -> false
 */
-
-const password = "1q2w3e4r";
-
 function crypto(password) {
+  // Проверка на пустую строку или строку из 1-2х символов
   if (password.length <= 2) {
     return console.log("Пароль слишком короткий");
   }
-  // 1. Превращаем password из строки в массив символов
-  const charsAray = [...password];
-  console.log(charsAray);
+  // Шаг 1. Превращаем password из строки в массив символов
+  const charsArray = [...password];
+
+  // Шаг 2: меняем местами первый (0) и последний (length - 1) элементы
+  [charsArray[0], charsArray[charsArray.length - 1]] = [
+    charsArray[charsArray.length - 1],
+    charsArray[0],
+  ];
+
+  // Шаг 3: циклом меняем местами соседние пары (0 и 1, 2 и 3...)
+  for (let i = 0; i < charsArray.length - 1; i += 2) {
+    [charsArray[i], charsArray[i + 1]] = [charsArray[i + 1], charsArray[i]];
+  }
+
+  // Шаг 4: переворачиваем массив
+  charsArray.reverse();
+
+  // Шаг 5. Собираем обратно в строку
+  return charsArray.join("");
 }
 
-crypto(password);
+// Проверка работы:
+const password1 = "1q2w3e4r";
+const password2 = "password";
+const password3 = "";
+const password4 = "22";
+
+let crypted = crypto(password1);
+console.log(crypted);
+
+crypted = crypto(password2);
+console.log(crypted);
+
+crypted = crypto(password3);
+console.log(crypted);
+
+crypted = crypto(password4);
+console.log(crypted);
